@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C60C30">
+  <title>Entrar — CRBE</title>
+  <meta name="description" content="Entrada na Central de Registo do Beneficiário Efectivo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body data-page="login">
+  <main class="ecra-auth">
+    <section class="auth-marca">
+      <div>
+        <p class="ministerio">República de Angola · Ministério da Justiça e dos Direitos Humanos</p>
+        <p class="marca">
+          <img class="emblema" src="marca.svg" width="40" height="40" alt="">
+          <span class="marca-texto"><strong>CRBE</strong><span>Central de Registo<br>do Beneficiário Efectivo</span></span>
+        </p>
+      </div>
+      <div>
+        <h1>Beneficiário efectivo.</h1>
+        <p>Serviços da Central, declarantes e entidades sujeitas.</p>
+      </div>
+      <p>Lei n.º 7/26, de 19 de Agosto</p>
+    </section>
+    <section class="auth-painel">
+      <form id="acesso" action="index.html" method="get" novalidate>
+        <h2>Entrar</h2>
+        <div class="pilha">
+          <div class="campo">
+            <label for="email">Correio electrónico ou NIF</label>
+            <input id="email" name="email" type="text" autocomplete="username" placeholder="nome@entidade.ao">
+          </div>
+          <div class="campo">
+            <label for="senha">Palavra-passe</label>
+            <input id="senha" name="senha" type="password" autocomplete="current-password">
+          </div>
+          <div class="campo">
+            <label for="perfil">Perfil de acesso</label>
+            <select id="perfil" name="perfil">
+              <option value="servicos">Serviços da Central</option>
+              <option value="declarante">Declarante da entidade</option>
+              <option value="sujeita">Entidade sujeita</option>
+            </select>
+          </div>
+          <button type="submit">Entrar na Central</button>
+        </div>
+      </form>
+      <p class="ligacao-auth">Ainda sem acesso? <a href="registo.html">Criar acesso</a></p>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>

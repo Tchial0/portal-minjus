@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C60C30">
+  <title>CRBE — Central de Registo do Beneficiário Efectivo</title>
+  <meta name="description" content="Central de Registo do Beneficiário Efectivo. Ministério da Justiça e dos Direitos Humanos.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/sessao.js"></script>
+</head>
+<body data-page="inicio" data-app="sim">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="topo">
+    <p class="ministerio">República de Angola · Ministério da Justiça e dos Direitos Humanos</p>
+    <a class="marca" href="index.html">
+      <img class="emblema" src="marca.svg" width="32" height="32" alt="">
+      <span class="marca-texto"><strong>CRBE</strong><span>Central de Registo<br>do Beneficiário Efectivo</span></span>
+    </a>
+    <nav aria-label="Secções da Central">
+      <a href="index.html" aria-current="page">Início</a>
+      <a href="consulta.html">Consulta</a>
+      <a href="declarar.html">Declaração</a>
+      <a href="vigilancia.html">Vigilância</a>
+      <a href="manual.html">Manual</a>
+    </nav>
+  </header>
+  <p class="faixa">Prazo de declaração das entidades já constituídas: 15 de Fevereiro de 2027.</p>
+  <main id="conteudo">
+    <section class="abertura">
+      <div class="abertura-pergunta">
+        <h1>Consultar um registo</h1>
+        <form class="pesquisa" action="consulta.html" method="get">
+          <div class="campo">
+            <label for="q">Firma, NIF ou número de registo</label>
+            <input id="q" name="q" type="search" placeholder="Baía Clara, North Shelf, sala 12" autocomplete="off">
+          </div>
+          <button type="submit">Consultar</button>
+        </form>
+        <p class="exemplos">Pesquisas frequentes:
+          <a href="consulta.html?q=Ba%C3%ADa+Clara">Baía Clara</a>
+          <a href="consulta.html?q=North+Shelf">North Shelf</a>
+          <a href="consulta.html?q=sala+12">sala 12</a>
+        </p>
+        <h2>Em atenção</h2>
+        <ul class="fila">
+          <li><a href="ficha.html?id=oficina-cunene">Oficina do Cunene, Lda.</a><span class="estado atencao">Por completar</span></li>
+          <li><a href="ficha.html?id=kixiquila">Kixiquila Imobiliária, S.A.</a><span class="estado atencao">Em rectificação</span></li>
+          <li><a href="ficha.html?id=servicos-marginal">Serviços da Marginal, Lda.</a><span class="estado atencao">Por declarar</span></li>
+          <li><a href="ficha.html?id=armazens-kinaxixi">Armazéns do Kinaxixi, Lda.</a><span class="estado atencao">Por declarar</span></li>
+          <li><a href="ficha.html?id=mukua">Cooperativa Mukua do Huambo</a><span class="estado atencao">Por declarar</span></li>
+          <li><a href="ficha.html?id=estaleiro">Estaleiro da Corimba, Lda.</a><span class="estado atencao">Em preenchimento</span></li>
+        </ul>
+      </div>
+      <div class="abertura-registo">
+        <article class="trilho">
+          <header>
+            <span class="estado ok">Cadeia completa</span>
+            <h2>Baía Clara Logística, Lda.</h2>
+          </header>
+          <ol>
+            <li>
+              <span class="pessoa"><strong>Helena dos Santos Muondo</strong><small>Pessoa singular · directa</small></span>
+              <b>70%</b>
+            </li>
+            <li>
+              <span class="pessoa"><strong>Mulemba Participações, Lda.</strong><small>Sociedade intermédia</small></span>
+              <b>30%</b>
+              <ol>
+                <li>
+                  <span class="pessoa"><strong>Paulo Jorge Kaputo</strong><small>Pessoa singular · 100% da Mulemba</small></span>
+                  <b>30%</b>
+                </li>
+              </ol>
+            </li>
+          </ol>
+          <a class="seguir" href="ficha.html?id=baia-clara">Abrir a ficha</a>
+        </article>
+        <article class="trilho">
+          <header>
+            <span class="estado atencao">Por completar</span>
+            <h2>Oficina do Cunene, Lda.</h2>
+          </header>
+          <ol>
+            <li>
+              <span class="pessoa"><strong>North Shelf Holdings Ltd</strong><small>Sociedade · Seychelles</small></span>
+              <b>100%</b>
+            </li>
+          </ol>
+          <p>Falta indicar a pessoa singular no fim da cadeia.</p>
+          <a class="seguir" href="ficha.html?id=oficina-cunene">Abrir a ficha</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="rodape-inner">
+      <p>Ministério da Justiça e dos Direitos Humanos · Central de Registo do Beneficiário Efectivo.</p>
+    </div>
+  </footer>
+</body>
+</html>

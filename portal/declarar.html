@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C60C30">
+  <title>Declaração inicial — CRBE</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/sessao.js"></script>
+</head>
+<body data-page="declarar" data-app="sim">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="topo">
+    <p class="ministerio">República de Angola · Ministério da Justiça e dos Direitos Humanos</p>
+    <a class="marca" href="index.html">
+      <img class="emblema" src="marca.svg" width="32" height="32" alt="">
+      <span class="marca-texto"><strong>CRBE</strong><span>Central de Registo<br>do Beneficiário Efectivo</span></span>
+    </a>
+    <nav aria-label="Secções da Central">
+      <a href="index.html">Início</a>
+      <a href="consulta.html">Consulta</a>
+      <a href="declarar.html" aria-current="page">Declaração</a>
+      <a href="vigilancia.html">Vigilância</a>
+      <a href="manual.html">Manual</a>
+    </nav>
+  </header>
+  <p class="faixa">Declaração inicial recebida do processo de constituição.</p>
+  <main id="conteudo" class="miolo">
+    <div id="intro-declaracao">
+      <h1>Declaração inicial do Estaleiro da Corimba</h1>
+      <p class="meta">Matrícula LDA-2026-00003 · recebida do processo de constituição.</p>
+    </div>
+
+    <div class="declaracao-grelha">
+      <div class="passos" role="tablist" aria-label="Módulos da declaração">
+        <button type="button" role="tab" aria-selected="true">Empresa</button>
+        <button type="button" role="tab" aria-selected="false">Representante</button>
+        <button type="button" role="tab" aria-selected="false">Sócios</button>
+        <button type="button" role="tab" aria-selected="false">Beneficiários</button>
+        <button type="button" role="tab" aria-selected="false">Cadeia</button>
+        <button type="button" role="tab" aria-selected="false">Documentos</button>
+        <button type="button" role="tab" aria-selected="false">Declarante</button>
+      </div>
+
+      <form id="declaracao" novalidate>
+        <section class="passo activo" role="tabpanel">
+          <h2>Identificação da empresa</h2>
+          <div class="campos">
+            <div class="largo">
+              <label for="firma">Denominação social</label>
+              <input id="firma" value="Estaleiro da Corimba, Lda." readonly>
+            </div>
+            <div>
+              <label for="nif">NIF da empresa</label>
+              <input id="nif" value="0000000009" readonly>
+            </div>
+            <div>
+              <label for="matricula">Matrícula</label>
+              <input id="matricula" value="LDA-2026-00003" readonly>
+            </div>
+            <div>
+              <label for="natureza">Natureza jurídica</label>
+              <input id="natureza" value="Sociedade por quotas" readonly>
+            </div>
+            <div>
+              <label for="provincia">Província</label>
+              <input id="provincia" value="Luanda" readonly>
+            </div>
+            <div class="largo">
+              <label for="sede">Sede</label>
+              <input id="sede" value="Corimba, Samba, Luanda" readonly>
+            </div>
+            <div class="largo">
+              <label for="cae">CAE</label>
+              <input id="cae" value="30110 — Construção de embarcações" readonly>
+            </div>
+          </div>
+        </section>
+
+        <section class="passo" role="tabpanel">
+          <h2>Representante legal</h2>
+          <div class="campos">
+            <div>
+              <label for="rep-nome">Nome</label>
+              <input id="rep-nome" value="Rosa Cambuta" readonly>
+            </div>
+            <div>
+              <label for="rep-cargo">Cargo</label>
+              <input id="rep-cargo" value="Gerente designada" readonly>
+            </div>
+            <div>
+              <label for="rep-doc">Documento</label>
+              <input id="rep-doc" value="Bilhete de identidade 0000000108LA086" readonly>
+            </div>
+            <div>
+              <label for="rep-nif">NIF pessoal</label>
+              <input id="rep-nif" value="0000000108" readonly>
+            </div>
+          </div>
+          <p class="meta">Dados recebidos do processo de constituição.</p>
+        </section>
+
+        <section class="passo" role="tabpanel">
+          <h2>Sócios</h2>
+          <p>A soma das participações directas tem de fechar em 100%.</p>
+          <div class="campos">
+            <div>
+              <label for="pct-intermedia">Corimba Participações, Lda. — percentagem directa</label>
+              <input id="pct-intermedia" type="number" min="0" max="100" step="0.1" value="60">
+            </div>
+            <div>
+              <label for="pct-rosa">Rosa Cambuta — percentagem directa</label>
+              <input id="pct-rosa" type="number" min="0" max="100" step="0.1" value="40">
+            </div>
+          </div>
+          <p id="soma" class="soma" aria-live="polite"></p>
+          <div class="accao-linha">
+            <button type="button" class="secundario" id="introduzir-erro">Aplicar 75% na intermédia</button>
+            <button type="button" class="secundario" id="repor">Repor 60% e 40%</button>
+          </div>
+        </section>
+
+        <section class="passo" role="tabpanel">
+          <h2>Beneficiários efectivos</h2>
+          <p>Só pessoas singulares.</p>
+          <div class="campos">
+            <div>
+              <label for="pct-mateus">Mateus Silva — percentagem na Corimba Participações</label>
+              <input id="pct-mateus" type="number" min="0" max="100" step="0.1" value="70">
+            </div>
+            <div>
+              <label for="ppe">Pessoa politicamente exposta</label>
+              <select id="ppe">
+                <option>Não</option>
+                <option>Sim</option>
+              </select>
+            </div>
+            <div class="largo">
+              <label for="criterio-rosa">Critério da Rosa Cambuta</label>
+              <input id="criterio-rosa" value="Participação directa. Artigo 8.º, n.º 1, alínea a)." readonly>
+            </div>
+            <div class="largo">
+              <label for="estado-civil">Estado civil do Mateus Silva, artigo 20.º</label>
+              <input id="estado-civil" value="Casado com Lina Silva, comunhão de adquiridos" readonly>
+            </div>
+          </div>
+          <p id="leitura-mateus"></p>
+        </section>
+
+        <section class="passo" role="tabpanel">
+          <h2>Cadeia de controlo</h2>
+          <p>A participação económica do Mateus é a percentagem dele na intermédia, multiplicada pela percentagem da intermédia no Estaleiro.</p>
+          <div id="cadeia-demo"></div>
+        </section>
+
+        <section class="passo" role="tabpanel">
+          <h2>Documentos</h2>
+          <ul class="doc-lista">
+            <li><span>Projecto de estatutos <small class="meta">Empresa</small></span><span>Em minuta</span></li>
+            <li><span>Bilhetes de identidade <small class="meta">Beneficiários</small></span><span>Juntos</span></li>
+            <li id="doc-organograma"><span>Organograma societário</span><span id="estado-doc">Por associar</span></li>
+          </ul>
+          <div class="accao-linha">
+            <button type="button" class="secundario" id="associar-doc">Associar organograma</button>
+          </div>
+          <p>O organograma fica ligado à cadeia de controlo.</p>
+        </section>
+
+        <section class="passo" role="tabpanel">
+          <h2>Declarante e submissão</h2>
+          <div class="campos">
+            <div>
+              <label for="dec-nome">Declarante</label>
+              <input id="dec-nome" value="Rosa Cambuta" readonly>
+            </div>
+            <div>
+              <label for="dec-qualidade">Qualidade</label>
+              <input id="dec-qualidade" value="Gerente designada" readonly>
+            </div>
+            <div class="largo">
+              <label for="dec-poderes">Poderes de representação</label>
+              <input id="dec-poderes" value="Gerência proposta nos estatutos da minuta" readonly>
+            </div>
+          </div>
+          <label class="check" for="confirma">
+            <input id="confirma" type="checkbox">
+            <span>Confirmo que a informação está completa e que a cadeia termina em pessoas singulares.</span>
+          </label>
+          <p id="erro-submissao" class="soma erro" hidden></p>
+          <div class="accao-linha">
+            <button type="submit">Submeter declaração</button>
+          </div>
+        </section>
+
+        <div class="accao-linha">
+          <button type="button" class="secundario" id="anterior">Módulo anterior</button>
+          <button type="button" id="seguinte">Módulo seguinte</button>
+        </div>
+      </form>
+    </div>
+
+    <section id="recibo" class="recibo" hidden>
+      <h2>Comprovativo</h2>
+      <p>Completude validada. A cadeia chega a pessoas singulares e as percentagens fecham.</p>
+      <p class="codigo">CRBE-2026-0009</p>
+      <dl class="dados">
+        <div><dt>Entidade</dt><dd>Estaleiro da Corimba, Lda.</dd></div>
+        <div><dt>Rosa Cambuta</dt><dd>Participação directa indicada no formulário.</dd></div>
+        <div><dt>Mateus Silva</dt><dd>Participação económica de <span id="recibo-indirecta"></span>, via Corimba Participações.</dd></div>
+        <div><dt>Data da sessão</dt><dd>17 de Dezembro de 2026</dd></div>
+      </dl>
+      <p>A constituição ainda não fechou. A ficha mantém-se em preenchimento.</p>
+      <p><a href="ficha.html?id=estaleiro">Abrir a ficha do Estaleiro</a></p>
+      <div class="accao-linha">
+        <button type="button" class="secundario" id="nova">Voltar ao formulário</button>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="rodape-inner">
+      <p>Declaração inicial, artigo 20.º da Lei n.º 7/26.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

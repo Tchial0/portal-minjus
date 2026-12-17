@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C60C30">
+  <title>Consulta pública — CRBE</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/sessao.js"></script>
+</head>
+<body data-page="consulta" data-app="sim">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="topo">
+    <p class="ministerio">República de Angola · Ministério da Justiça e dos Direitos Humanos</p>
+    <a class="marca" href="index.html">
+      <img class="emblema" src="marca.svg" width="32" height="32" alt="">
+      <span class="marca-texto"><strong>CRBE</strong><span>Central de Registo<br>do Beneficiário Efectivo</span></span>
+    </a>
+    <nav aria-label="Secções da Central">
+      <a href="index.html">Início</a>
+      <a href="consulta.html" aria-current="page">Consulta</a>
+      <a href="declarar.html">Declaração</a>
+      <a href="vigilancia.html">Vigilância</a>
+      <a href="manual.html">Manual</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="miolo">
+    <h1>Consulta</h1>
+    <form id="form-consulta" class="ferramentas" action="consulta.html" method="get" role="search">
+      <div class="campo">
+        <label for="q">NIF, firma ou número de registo</label>
+        <input id="q" name="q" type="search" placeholder="Firma, NIF, pessoa ou sede">
+      </div>
+      <button type="submit">Pesquisar</button>
+    </form>
+    <h2 id="titulo-resultados">Registos</h2>
+    <div id="resultados" class="resultados">
+      <p class="vazio">A carregar a consulta…</p>
+    </div>
+  </main>
+  <footer class="rodape">
+    <div class="rodape-inner">
+      <p>Consulta pública, artigo 29.º da Lei n.º 7/26.</p>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>
