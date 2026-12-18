@@ -20,6 +20,7 @@
   --sand-ink: #5c4300;
   --field: #c5c8ce;
   --sidebar: 256px;
+  --barra: 48px;
   --pad: 32px;
   color-scheme: light;
   scrollbar-color: #b8bcc3 var(--canvas);
@@ -29,11 +30,16 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
   padding-top: 6px;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--canvas);
   color: var(--ink);
   font-family: Figtree, "Segoe UI", sans-serif;
@@ -113,10 +119,14 @@ a { color: var(--brand); text-underline-offset: 0.18em; }
 
 .saltar:focus { top: 0.5rem; }
 
+body[data-app] {
+  padding-top: calc(6px + var(--barra));
+}
+
 .topo {
   position: fixed;
   z-index: 6;
-  top: 6px;
+  top: calc(6px + var(--barra));
   bottom: 0;
   left: 0;
   display: flex;
@@ -125,10 +135,27 @@ a { color: var(--brand); text-underline-offset: 0.18em; }
   gap: 20px;
   width: var(--sidebar);
   padding: 20px 16px 16px;
-  background: #fff;
+  background-color: #fff;
+  background-image: url("../img/menu-fundo.svg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
   color: var(--ink);
   border-right: 1px solid var(--line);
   overflow: auto;
+}
+
+.topo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 55%, rgba(255, 255, 255, 0.88) 100%);
+  pointer-events: none;
+}
+
+.topo > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ministerio {
@@ -249,6 +276,43 @@ a { color: var(--brand); text-underline-offset: 0.18em; }
 body[data-app] main,
 body[data-app] .rodape {
   margin-left: var(--sidebar);
+}
+
+.barra-institucional {
+  position: fixed;
+  z-index: 8;
+  top: 6px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: var(--barra);
+  margin: 0;
+  padding: 4px var(--pad);
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.barra-institucional .barra-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+}
+
+.barra-institucional .barra-marcas {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: min(28rem, 100%);
+  height: 36px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .faixa {
@@ -1077,13 +1141,26 @@ table.livro {
 }
 
 .auth-marca {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
   padding: 40px;
-  background: #1e1e1e;
+  background-color: #1e1e1e;
+  background-image:
+    linear-gradient(160deg, rgba(18, 18, 18, 0.88) 0%, rgba(18, 18, 18, 0.78) 45%, rgba(18, 18, 18, 0.9) 100%),
+    url("../img/login-fundo.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #f5f5f5;
+  isolation: isolate;
+}
+
+.auth-marca > * {
+  position: relative;
+  z-index: 1;
 }
 
 .auth-marca h1 {
@@ -1116,17 +1193,37 @@ table.livro {
 }
 
 .auth-painel {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px;
+  padding: 40px 40px 108px;
   background: #fff;
 }
 
 .auth-painel form,
 .auth-painel .ligacao-auth {
   width: min(28rem, 100%);
+}
+
+.auth-painel .marcas-institucionais {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 28px;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-painel .marcas-institucionais img {
+  width: min(28rem, 100%);
+  height: auto;
+  max-height: 56px;
+  object-fit: contain;
+  object-position: center;
 }
 
 .auth-painel h2 {
@@ -1180,23 +1277,88 @@ table.livro {
     grid-template-columns: 1fr;
   }
 
-  .abertura { min-height: 0; }
-  .abertura-pergunta { width: auto; }
+  .abertura { min-height: 0; gap: 12px; }
+  .abertura-pergunta {
+    width: auto;
+    padding: 18px 16px;
+  }
+  .abertura-registo { gap: 12px; }
+  .trilho { padding: 16px 16px 0; }
+
   .passos {
     position: static;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -16px;
+    padding: 0 16px 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
-  .passos button { width: auto; }
-  .resultado { grid-template-columns: 1fr; }
+  .passos button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+  .resultado {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .resultado .estado { justify-self: start; }
 
-  .ecra-auth { display: flex; flex-direction: column; }
-  .auth-painel { order: 1; padding: 20px 16px 28px; }
-  .auth-marca { order: 2; padding: 28px 16px 36px; gap: 16px; }
-  .auth-marca h1 { font-size: 1.85rem; }
+  .ferramentas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ferramentas button { width: 100%; }
+
+  .ecra-auth {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 6px);
+  }
+  .auth-painel {
+    order: 1;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    padding: 24px 16px 88px;
+  }
+  .auth-marca {
+    order: 2;
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 24px 16px 28px;
+    gap: 14px;
+    background-position: center top;
+  }
+  .auth-marca h1 {
+    max-width: none;
+    font-size: 1.7rem;
+  }
+  .auth-marca .ministerio {
+    white-space: normal;
+  }
+  .auth-marca .marca span span {
+    max-width: none;
+  }
+  .auth-painel .marcas-institucionais {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+  .auth-painel .marcas-institucionais img {
+    max-height: 40px;
+  }
+
+  body[data-app] {
+    padding-top: 6px;
+  }
 
   .topo {
-    position: static;
+    position: relative;
+    top: auto;
+    bottom: auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -1207,9 +1369,12 @@ table.livro {
     gap: 8px 12px;
     width: auto;
     height: auto;
+    max-width: 100%;
     padding: 12px 16px 10px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+    overflow: visible;
+    background-size: cover;
   }
 
   .ministerio {
@@ -1235,12 +1400,21 @@ table.livro {
     grid-area: nav;
     flex-direction: row;
     flex-wrap: nowrap;
-    overflow-x: auto;
     gap: 4px;
+    width: auto;
+    max-width: 100%;
     margin: 0 -16px;
-    padding: 0 16px 2px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
-  .topo nav a { white-space: nowrap; min-height: 44px; }
+  .topo nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 40px;
+    padding: 8px 12px;
+  }
 
   .quem {
     grid-area: quem;
@@ -1253,12 +1427,31 @@ table.livro {
   }
   .quem .perfil,
   .quem strong { display: none; }
-  .quem button { width: auto; min-height: 40px; padding: 0 12px; }
+  .quem button {
+    width: auto;
+    min-height: 40px;
+    padding: 0 12px;
+  }
 
   .faixa,
   body[data-app] main,
   body[data-app] .rodape {
     margin-left: 0;
+  }
+
+  .barra-institucional {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: 44px;
+    padding: 4px 16px;
+    overflow: hidden;
+  }
+
+  .barra-institucional .barra-marcas {
+    max-width: 100%;
+    height: 32px;
   }
 
   body[data-app] main,
@@ -1268,9 +1461,30 @@ table.livro {
     padding-right: 16px;
   }
 
+  body[data-app] main {
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+
   body[data-app] main.miolo {
     width: auto;
     margin-left: 0;
+  }
+
+  .painel { padding: 16px; }
+  .ficha-topo h1 { max-width: none; }
+  .interruptor { width: 100%; }
+  .interruptor button { width: 100%; }
+
+  .doc-lista li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .accao-linha button,
+  .accao-linha .botao {
+    width: 100%;
   }
 }
 
@@ -1283,21 +1497,75 @@ table.livro {
 @media (max-width: 640px) {
   .campos,
   dl.dados div { grid-template-columns: 1fr; }
-  h1 { max-width: none; }
-  .pesquisa { flex-direction: column; align-items: stretch; }
+  h1 {
+    max-width: none;
+    font-size: 1.55rem;
+  }
+  h2 { font-size: 1.2rem; }
+
+  .pesquisa {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .pesquisa button { width: 100%; }
+
   .faixa {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow: hidden;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
+
   .filtros {
     flex-wrap: nowrap;
+    gap: 0.4rem;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 0 16px 6px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
   .filtros button { flex: 0 0 auto; }
+
+  .exemplos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+  }
+  .exemplos a { margin-right: 0; }
+
+  .fila li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .caso-mesa {
+    gap: 0.65rem;
+    padding: 0.9rem 0;
+  }
+  .caso-mesa h2 { font-size: 1.2rem; }
+
+  .padrao { padding: 0.85rem 0.9rem; }
+
+  .sumario {
+    gap: 0.45rem 0.9rem;
+  }
+
+  .tabela-wrap {
+    margin-left: -16px;
+    margin-right: -16px;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .auth-marca {
+    min-height: 220px;
+  }
+  .auth-marca h1 { font-size: 1.55rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
